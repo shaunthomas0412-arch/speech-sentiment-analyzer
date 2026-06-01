@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Speech Dataset</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
+    >
+
+    <style>
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#f5efe6,#eadbc8,#dac0a3);
+            color:#3b3024;
+            font-family:Inter,system-ui,sans-serif;
+        }
+
+        nav{
+            background:rgba(255,248,240,0.75);
+            backdrop-filter:blur(14px);
+            border-bottom:1px solid rgba(90,70,50,0.08);
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        .hero{
+            text-align:center;
+            padding:4rem 0 2rem;
+        }
+
+        .hero h1{
+            font-size:clamp(2.5rem,5vw,4rem);
+            margin-bottom:1rem;
+            color:#6b4f3b;
+        }
+
+        .hero p{
+            max-width:700px;
+            margin:auto;
+            color:#6d5b4b;
+            font-size:1.05rem;
+        }
+
+        .table-card{
+            background:rgba(255,250,245,0.75);
+            border:1px solid rgba(120,90,60,0.12);
+            border-radius:24px;
+            padding:1.5rem;
+            backdrop-filter:blur(18px);
+            box-shadow:0 20px 40px rgba(120,90,60,0.12);
+            overflow-x:auto;
+            margin-bottom:3rem;
+        }
+
+        table{
+            margin:0;
+            border-collapse:collapse;
+        }
+
+        thead th{
+            background:rgba(180,140,100,0.12);
+            color:#7a5c43;
+            text-transform:uppercase;
+            letter-spacing:0.06em;
+            font-size:0.85rem;
+        }
+
+        tbody tr{
+            transition:all 0.25s ease;
+        }
+
+        tbody tr:hover{
+            background:rgba(180,140,100,0.08);
+        }
+
+        td,th{
+            border-color:rgba(120,90,60,0.08);
+            vertical-align:middle;
+        }
+
+        audio{
+            width:220px;
+            height:42px;
+        }
+
+        .language-pill{
+            display:inline-block;
+            padding:0.45rem 0.9rem;
+            border-radius:999px;
+            background:#d8c3a5;
+            color:#5f4632;
+            font-size:0.85rem;
+            font-weight:600;
+        }
+
+        button{
+            background:linear-gradient(90deg,#b08968,#7f5539);
+            border:none;
+            border-radius:12px;
+            font-weight:600;
+            color:white;
+            transition:all 0.3s ease;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 12px 24px rgba(127,85,57,0.25);
+        }
+
+        footer{
+            text-align:center;
+            color:#6d5b4b;
+            padding-bottom:2rem;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="container-fluid">
+
+    <ul>
+        <li>
+            <strong>🎙 Speech Analyzer</strong>
+        </li>
+    </ul>
+
+    <ul>
+        <li>
+            <a href="/" style="color:#6b4f3b;">Home</a>
+        </li>
+    </ul>
+
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+
+        <h1>
+            Speech Dataset Dashboard
+        </h1>
+
+        <p>
+            Analyze multilingual audio using AI-powered speech transcription
+            and sentiment analysis.
+        </p>
+
+    </section>
+
+    <div class="grid">
+
+        <section class="table-card">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>File Name</th>
+
+                        <th>Language</th>
+
+                        <th>Audio Preview</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for file in files %}
+
+                    <tr>
+
+                        <td>
+                            {{ file.name }}
+                        </td>
+
+                        <td>
+
+                            <span class="language-pill">
+                                {{ file.language }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <audio controls>
+
+                                <source
+                                    src="/dataset/{{ file.path }}"
+                                >
+
+                            </audio>
+
+                        </td>
+
+                        <td>
+
+                            <form
+                                action="/analyze"
+                                method="POST"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="filename"
+                                    value="{{ file.name }}"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="language"
+                                    value="{{ file.language }}"
+                                >
+
+                                <button type="submit">
+
+                                    Analyze Audio
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="container">
+
+    <small>
+        AI Speech Transcription & Sentiment Analysis Dashboard
+    </small>
+
+</footer>
+
+</body>
+
+</html>

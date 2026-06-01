@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Speech Analysis Result</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
+  >
+
+  <style>
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#f5efe6,#eadbc8,#dac0a3);
+      color:#3b3024;
+      font-family:Inter,system-ui,sans-serif;
+    }
+
+    nav{
+      background:rgba(255,248,240,0.75);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(90,70,50,0.08);
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .hero{
+      text-align:center;
+      padding:4rem 0 2rem;
+    }
+
+    .hero h1{
+      font-size:clamp(2.5rem,5vw,4rem);
+      margin-bottom:1rem;
+      color:#6b4f3b;
+    }
+
+    .hero p{
+      color:#6d5b4b;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .result-card{
+      background:rgba(255,250,245,0.75);
+      border:1px solid rgba(120,90,60,0.12);
+      border-radius:24px;
+      padding:2rem;
+      backdrop-filter:blur(18px);
+      box-shadow:0 20px 40px rgba(120,90,60,0.12);
+      margin-bottom:3rem;
+    }
+
+    .section-box{
+      background:rgba(255,255,255,0.45);
+      border:1px solid rgba(120,90,60,0.08);
+      border-radius:18px;
+      padding:1.5rem;
+      margin-bottom:1.5rem;
+      transition:all 0.3s ease;
+    }
+
+    .section-box:hover{
+      transform:translateY(-3px);
+      background:rgba(255,255,255,0.6);
+    }
+
+    .section-title{
+      color:#7a5c43;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      font-size:0.9rem;
+      font-weight:700;
+      margin-bottom:0.8rem;
+    }
+
+    .content-text{
+      line-height:1.8;
+      font-size:1.05rem;
+      color:#4a3a2c;
+    }
+
+    .sentiment-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:0.5rem;
+      padding:0.7rem 1.2rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:1rem;
+    }
+
+    .positive{
+      background:#d8e2c8;
+      color:#557153;
+    }
+
+    .negative{
+      background:#f3d1c8;
+      color:#9c3d2f;
+    }
+
+    .neutral{
+      background:#efe1b0;
+      color:#8a6d1d;
+    }
+
+    .action-area{
+      display:flex;
+      justify-content:center;
+      margin-top:2rem;
+    }
+
+    .back-btn{
+      padding:0.9rem 1.5rem;
+      border-radius:14px;
+      background:linear-gradient(90deg,#b08968,#7f5539);
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:all 0.3s ease;
+      box-shadow:0 10px 30px rgba(127,85,57,0.18);
+    }
+
+    .back-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 35px rgba(127,85,57,0.28);
+    }
+
+    footer{
+      text-align:center;
+      color:#6d5b4b;
+      padding-bottom:2rem;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<nav class="container-fluid">
+
+  <ul>
+    <li>
+      <strong>🎙 Speech Analyzer</strong>
+    </li>
+  </ul>
+
+  <ul>
+    <li>
+      <a href="/" style="color:#6b4f3b;">Home</a>
+    </li>
+  </ul>
+
+</nav>
+
+<main class="container">
+
+  <section class="hero">
+
+    <h1>
+      Speech Analysis Result
+    </h1>
+
+    <p>
+      AI-generated transcription, language detection and sentiment analysis.
+    </p>
+
+  </section>
+
+  <div class="grid">
+
+    <section class="result-card">
+
+      <div class="section-box">
+
+        <div class="section-title">
+          📝 Transcription
+        </div>
+
+        <div class="content-text">
+          {{ transcription }}
+        </div>
+
+      </div>
+
+      <div class="section-box">
+
+        <div class="section-title">
+          🌍 Detected Language
+        </div>
+
+        <div class="content-text">
+          {{ language }}
+        </div>
+
+      </div>
+
+      <div class="section-box">
+
+        <div class="section-title">
+          📊 Sentiment
+        </div>
+
+        {% if sentiment == "POSITIVE" %}
+
+          <span class="sentiment-pill positive">
+            ✅ {{ sentiment }}
+          </span>
+
+        {% elif sentiment == "NEGATIVE" %}
+
+          <span class="sentiment-pill negative">
+            ❌ {{ sentiment }}
+          </span>
+
+        {% else %}
+
+          <span class="sentiment-pill neutral">
+            ⚡ {{ sentiment }}
+          </span>
+
+        {% endif %}
+
+      </div>
+
+      <div class="action-area">
+
+        <a href="/" class="back-btn">
+          ← Analyze Another Audio
+        </a>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="container">
+
+  <small>
+    AI Speech Transcription & Sentiment Analysis Dashboard
+  </small>
+
+</footer>
+
+</body>
+
+</html>
