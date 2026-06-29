@@ -108,7 +108,7 @@ speech-to-text-project/
 ### Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/shaunthomas0412-arch/speech-sentiment-analyzer>
 cd speech-to-text-project
 ```
 
