@@ -5,12 +5,31 @@ from pydub import AudioSegment
 from nltk.sentiment import SentimentIntensityAnalyzer
 import nltk
 import os
+from pathlib import Path
 
 nltk.download('vader_lexicon')
 
 app = Flask(__name__)
 
 sia = SentimentIntensityAnalyzer()
+BASE_DIR = Path(__file__).resolve().parent
+DATASET_DIR = BASE_DIR / 'dataset'
+
+
+def resolve_dataset_file(language, filename):
+
+    dataset_root = DATASET_DIR.resolve()
+    candidate = (DATASET_DIR / language / filename).resolve()
+
+    try:
+        candidate.relative_to(dataset_root)
+    except ValueError:
+        return None
+
+    if not candidate.is_file():
+        return None
+
+    return candidate
 
 # ==========================================
 # Home Page
@@ -22,7 +41,7 @@ def index():
 
     files = []
 
-    dataset_path = 'dataset'
+    dataset_path = DATASET_DIR
 
     for language in os.listdir(dataset_path):
 
@@ -86,11 +105,7 @@ def analyze():
         # File path
         # ==========================================
 
-        file_path = os.path.join(
-            'dataset',
-            language,
-            filename
-        )
+        file_path = resolve_dataset_file(language, filename)
 
         print(f"Full Path: {file_path}")
 
@@ -98,9 +113,9 @@ def analyze():
         # Check file existence
         # ==========================================
 
-        if not os.path.exists(file_path):
+        if file_path is None:
 
-            return f"File not found: {file_path}"
+            return "File not found."
 
         recognizer = sr.Recognizer()
 
@@ -228,7 +243,7 @@ def analyze():
 def dataset_files(filename):
 
     return send_from_directory(
-        'dataset',
+        DATASET_DIR,
         filename
     )
 
